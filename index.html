@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flyer AI — Generador automático</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0a0a0a;
+  --surface: #111;
+  --surface2: #181818;
+  --border: rgba(255,255,255,0.07);
+  --bh: rgba(255,255,255,0.13);
+  --text: #f0f0f0;
+  --muted: #666;
+  --acc: #ff3c1e;
+  --acc2: #ff8c00;
+  --gold: #f5c518;
+  --green: #4caf7d;
+  --r: 12px;
+  --font: 'DM Sans', sans-serif;
+  --display: 'Bebas Neue', sans-serif;
+}
+html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--font); }
+body { display: flex; flex-direction: column; align-items: stretch; }
+
+/* TOPBAR */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 28px; border-bottom: 1px solid var(--border);
+  background: var(--surface); position: sticky; top: 0; z-index: 100;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-dot { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, var(--acc), var(--acc2)); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.brand-name { font-family: var(--display); font-size: 26px; letter-spacing: 0.05em; }
+.brand-tag { font-size: 10px; font-weight: 700; background: rgba(255,60,30,0.12); color: var(--acc); border: 1px solid rgba(255,60,30,0.25); border-radius: 5px; padding: 3px 7px; letter-spacing: 0.08em; }
+
+/* MAIN LAYOUT */
+.main { display: grid; grid-template-columns: 400px 1fr; flex: 1; min-height: calc(100vh - 57px); }
+
+/* SIDEBAR */
+.sidebar {
+  background: var(--surface); border-right: 1px solid var(--border);
+  padding: 28px 24px; display: flex; flex-direction: column; gap: 22px;
+  overflow-y: auto; height: calc(100vh - 57px); position: sticky; top: 57px;
+}
+.slabel { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 9px; }
+.upzone {
+  border: 1px dashed var(--bh); border-radius: var(--r); padding: 18px;
+  text-align: center; cursor: pointer; transition: all 0.2s;
+}
+.upzone:hover { border-color: var(--acc); background: rgba(255,60,30,0.04); }
+.upzone.filled { border-style: solid; border-color: rgba(255,140,0,0.35); background: rgba(255,140,0,0.04); }
+.upzone input { display: none; }
+.upzone-ico { font-size: 24px; margin-bottom: 7px; }
+.upzone-lbl { font-size: 13px; font-weight: 600; }
+.upzone-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.upzone-prev { width: 100%; height: 100px; object-fit: cover; border-radius: 8px; margin-top: 10px; display: none; }
+
+.fields { display: flex; flex-direction: column; gap: 12px; }
+.f { display: flex; flex-direction: column; gap: 6px; }
+.f label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.f input, .f textarea, .f select {
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 8px;
+  color: var(--text); font-size: 14px; padding: 10px 13px; outline: none; width: 100%;
+  transition: border-color 0.18s; font-family: var(--font);
+}
+.f input:focus, .f textarea:focus, .f select:focus { border-color: rgba(255,140,0,0.45); }
+.f input::placeholder, .f textarea::placeholder { color: #2e2e2e; }
+.f select option { background: #1a1a1a; }
+.f textarea { resize: vertical; min-height: 65px; line-height: 1.55; }
+.r2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.actions { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+.btn-gen {
+  background: linear-gradient(135deg, var(--acc), var(--acc2));
+  border: none; border-radius: var(--r); color: #fff; font-family: var(--display);
+  font-size: 22px; letter-spacing: 0.07em; padding: 16px; cursor: pointer; width: 100%;
+  transition: opacity 0.2s, transform 0.15s; position: relative; overflow: hidden;
+}
+.btn-gen::before { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,0); transition: background 0.2s; }
+.btn-gen:hover::before { background: rgba(255,255,255,0.07); }
+.btn-gen:disabled { opacity: 0.35; cursor: not-allowed; }
+.btn-dl {
+  background: transparent; border: 1px solid rgba(245,197,24,0.35); border-radius: var(--r);
+  color: var(--gold); font-size: 14px; font-weight: 600; padding: 13px; cursor: pointer;
+  width: 100%; transition: all 0.2s; display: none; font-family: var(--font);
+}
+.btn-dl:hover { background: rgba(245,197,24,0.07); border-color: rgba(245,197,24,0.6); }
+
+/* PREVIEW AREA */
+.preview-area {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 40px; gap: 20px; background: #060606;
+  min-height: calc(100vh - 57px);
+}
+.cv-wrap { position: relative; width: 100%; max-width: 360px; }
+canvas { width: 100%; display: block; border-radius: 14px; border: 1px solid rgba(255,255,255,0.06); }
+
+/* LOADING OVERLAY */
+.lov {
+  position: absolute; inset: 0; background: rgba(4,4,4,0.94); border-radius: 14px;
+  display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; z-index: 10;
+}
+.lov.on { display: flex; }
+.spin { width: 42px; height: 42px; border: 3px solid rgba(255,255,255,0.06); border-top-color: var(--acc); border-right-color: var(--acc2); border-radius: 50%; animation: sp 0.7s linear infinite; }
+@keyframes sp { to { transform: rotate(360deg); } }
+.l-title { font-family: var(--display); font-size: 20px; letter-spacing: 0.08em; text-align: center; }
+.l-dots::after { content: '.'; animation: dt 1.4s infinite; }
+@keyframes dt { 0%,25%{content:'.'} 50%{content:'..'} 75%,100%{content:'...'} }
+.l-sub { font-size: 12px; color: var(--muted); text-align: center; max-width: 200px; line-height: 1.6; }
+
+/* EMPTY STATE */
+.empty { display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--muted); text-align: center; }
+.empty-ico { font-size: 52px; opacity: 0.18; }
+.empty-t { font-family: var(--display); font-size: 32px; letter-spacing: 0.05em; color: rgba(255,255,255,0.1); }
+.empty-s { font-size: 13px; line-height: 1.65; max-width: 240px; }
+
+/* STATUS BAR */
+.sbar { font-size: 12px; padding: 10px 14px; border-radius: 8px; max-width: 360px; width: 100%; display: none; line-height: 1.5; border: 1px solid var(--border); color: var(--muted); }
+.sbar.show { display: block; }
+.sbar.ok { border-color: rgba(76,175,125,0.25); color: var(--green); background: rgba(76,175,125,0.05); }
+.sbar.err { border-color: rgba(255,60,30,0.25); color: #ff8070; background: rgba(255,60,30,0.05); }
+
+/* STEPS */
+.steps { display: flex; gap: 6px; align-items: center; }
+.step { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.1); transition: background 0.3s; }
+.step.on { background: var(--acc); box-shadow: 0 0 6px var(--acc); }
+.step.done { background: var(--green); }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-dot">🔥</div>
+    <span class="brand-name">FLYER AI</span>
+    <span class="brand-tag">POWERED BY CLAUDE</span>
+  </div>
+  <span style="font-size:12px;color:var(--muted);">Generá flyers profesionales en segundos</span>
+</div>
+
+<div class="main">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <div>
+      <div class="slabel">1 · Plantilla de fondo</div>
+      <div class="upzone" id="tz" onclick="document.getElementById('ti').click()">
+        <div class="upzone-ico">🖼️</div>
+        <div class="upzone-lbl">Subir plantilla base</div>
+        <div class="upzone-sub">PNG o JPG · el fondo del flyer</div>
+        <img class="upzone-prev" id="tp" alt="">
+        <input type="file" id="ti" accept="image/*" onchange="loadTmpl(this)">
+      </div>
+    </div>
+
+    <div>
+      <div class="slabel">2 · Imagen del producto</div>
+      <div class="upzone" id="pz" onclick="document.getElementById('pi').click()">
+        <div class="upzone-ico">📦</div>
+        <div class="upzone-lbl">Subir imagen del producto</div>
+        <div class="upzone-sub">PNG transparente recomendado</div>
+        <img class="upzone-prev" id="pp" alt="">
+        <input type="file" id="pi" accept="image/*" onchange="loadProd(this)">
+      </div>
+    </div>
+
+    <div class="fields">
+      <div class="slabel">3 · Información del flyer</div>
+
+      <div class="f">
+        <label>Nombre del producto</label>
+        <input type="text" id="fn" placeholder="Ej: Cámara EZVIZ C3W Pro">
+      </div>
+
+      <div class="r2">
+        <div class="f">
+          <label>Descuento</label>
+          <input type="text" id="fd" placeholder="60% OFF">
+        </div>
+        <div class="f">
+          <label>Precio</label>
+          <input type="text" id="fp" placeholder="$29.999">
+        </div>
+      </div>
+
+      <div class="f">
+        <label>Descripción (opcional)</label>
+        <textarea id="fdc" placeholder="Ej: Envío gratis · Solo por 48hs · Stock limitado"></textarea>
+      </div>
+
+      <div class="f">
+        <label>Color del texto principal</label>
+        <select id="fc">
+          <option value="#ffffff">⬜ Blanco</option>
+          <option value="#FFD700">🟡 Dorado</option>
+          <option value="#FF8C00">🟠 Naranja</option>
+          <option value="#FF3C1E">🔴 Rojo fuego</option>
+          <option value="#000000">⬛ Negro</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-gen" id="bgn" onclick="generar()">⚡ GENERAR FLYER</button>
+      <button class="btn-dl" id="bdl" onclick="downloadPDF()">⬇ Descargar PDF</button>
+    </div>
+
+  </div>
+
+  <!-- PREVIEW -->
+  <div class="preview-area">
+    <div class="empty" id="emp">
+      <div class="empty-ico">🔥</div>
+      <div class="empty-t">TU FLYER AQUÍ</div>
+      <div class="empty-s">Subí tu plantilla, completá los datos del producto y presioná Generar</div>
+    </div>
+
+    <div class="cv-wrap" id="cvw" style="display:none">
+      <canvas id="cv"></canvas>
+      <div class="lov" id="lov">
+        <div class="spin"></div>
+        <div class="l-title">CARGANDO PROYECTO<span class="l-dots"></span></div>
+        <div class="l-sub" id="lmsg">Claude está procesando tu flyer</div>
+      </div>
+    </div>
+
+    <div class="sbar" id="sb"></div>
+
+    <div class="steps" id="stps" style="display:none">
+      <div class="step" id="s1"></div>
+      <div class="step" id="s2"></div>
+      <div class="step" id="s3"></div>
+      <div class="step" id="s4"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+let tImg=null, pImg=null, tB64=null, pB64=null;
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+
+const MSGS = [
+  "Claude está analizando tu plantilla...",
+  "Identificando zonas de texto y producto...",
+  "Aplicando los datos del producto...",
+  "Generando el flyer final..."
+];
+
+// ——— UI helpers ———
+function setStatus(msg, type='') {
+  const b = document.getElementById('sb');
+  b.textContent = msg;
+  b.className = 'sbar show' + (type ? ' ' + type : '');
+}
+function setStep(n) {
+  for (let i = 1; i <= 4; i++) {
+    const e = document.getElementById('s'+i);
+    e.className = 'step' + (i < n ? ' done' : i === n ? ' on' : '');
+  }
+}
+function setLoading(on, mi=0) {
+  document.getElementById('lov').className = 'lov' + (on ? ' on' : '');
+  if (on) document.getElementById('lmsg').textContent = MSGS[mi] || MSGS[0];
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// ——— File helpers ———
+async function toB64(file) {
+  return new Promise(r => {
+    const fr = new FileReader();
+    fr.onload = e => r(e.target.result.split(',')[1]);
+    fr.readAsDataURL(file);
+  });
+}
+async function toImg(file) {
+  return new Promise(r => {
+    const fr = new FileReader();
+    fr.onload = e => { const i = new Image(); i.onload = () => r(i); i.src = e.target.result; };
+    fr.readAsDataURL(file);
+  });
+}
+
+// ——— Upload handlers ———
+async function loadTmpl(inp) {
+  const f = inp.files[0]; if (!f) return;
+  tImg = await toImg(f);
+  tB64 = await toB64(f);
+  const prev = document.getElementById('tp');
+  prev.src = URL.createObjectURL(f); prev.style.display = 'block';
+  document.getElementById('tz').classList.add('filled');
+  document.querySelector('#tz .upzone-lbl').textContent = f.name;
+}
+async function loadProd(inp) {
+  const f = inp.files[0]; if (!f) return;
+  pImg = await toImg(f);
+  pB64 = await toB64(f);
+  const prev = document.getElementById('pp');
+  prev.src = URL.createObjectURL(f); prev.style.display = 'block';
+  document.getElementById('pz').classList.add('filled');
+  document.querySelector('#pz .upzone-lbl').textContent = f.name;
+}
+
+// ——— Draw flyer ———
+function drawFlyer(inst) {
+  if (!tImg) return;
+  const W = tImg.width, H = tImg.height;
+  cv.width = W; cv.height = H;
+  ctx.clearRect(0, 0, W, H);
+  ctx.drawImage(tImg, 0, 0, W, H);
+
+  if (pImg && inst.product_position) {
+    const pp = inst.product_position;
+    const pw = W * (pp.width_pct || 0.52);
+    const ph = pImg.height * (pw / pImg.width);
+    const px = W * (pp.x_pct || 0.5) - pw / 2;
+    const py = H * (pp.y_pct || 0.72) - ph / 2;
+    ctx.drawImage(pImg, px, py, pw, ph);
+  }
+
+  const defColor = document.getElementById('fc').value;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  if (inst.texts) {
+    for (const t of inst.texts) {
+      if (!t.text) continue;
+      const x = cv.width * t.x_pct;
+      const y = cv.height * t.y_pct;
+      const sz = Math.round(cv.width * (t.size_pct || 0.055));
+      ctx.font = (t.bold ? 'bold ' : '') + sz + 'px sans-serif';
+      ctx.fillStyle = t.color || defColor;
+      ctx.shadowColor = 'rgba(0,0,0,0.9)';
+      ctx.shadowBlur = t.shadow_blur || 12;
+      ctx.shadowOffsetX = 2; ctx.shadowOffsetY = 2;
+      ctx.fillText(t.text, x, y);
+      ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
+    }
+  }
+}
+
+// ——— Claude API call ———
+async function callClaude(nombre, descuento, precio, desc) {
+  const content = [];
+
+  if (tB64) {
+    content.push({
+      type: "image",
+      source: { type: "base64", media_type: "image/jpeg", data: tB64 }
+    });
+  }
+
+  content.push({
+    type: "text",
+    text: `Sos un experto en diseño gráfico de flyers. Analizá la plantilla de imagen adjunta y devolvé ÚNICAMENTE un JSON válido, sin texto adicional, sin markdown, sin explicaciones.
+
+El JSON debe indicar coordenadas relativas (0 a 1) para posicionar los textos sobre el flyer de forma que se vean bien y no tapen los elementos existentes de la plantilla.
+
+Datos a insertar:
+- Nombre: ${nombre || ''}
+- Descuento: ${descuento || ''}
+- Precio: ${precio || ''}
+- Descripción: ${desc || ''}
+
+Devolvé exactamente este formato:
+{
+  "product_position": { "x_pct": 0.5, "y_pct": 0.72, "width_pct": 0.5 },
+  "texts": [
+    { "text": "${descuento || ''}", "x_pct": 0.35, "y_pct": 0.37, "size_pct": 0.085, "bold": true, "color": "#FF8C00", "shadow_blur": 16 },
+    { "text": "${nombre || ''}", "x_pct": 0.5, "y_pct": 0.87, "size_pct": 0.05, "bold": true, "color": "#ffffff", "shadow_blur": 12 },
+    { "text": "${precio || ''}", "x_pct": 0.5, "y_pct": 0.92, "size_pct": 0.038, "bold": false, "color": "#FFD700", "shadow_blur": 10 },
+    { "text": "${desc || ''}", "x_pct": 0.5, "y_pct": 0.96, "size_pct": 0.028, "bold": false, "color": "#cccccc", "shadow_blur": 8 }
+  ]
+}`
+  });
+
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "claude-sonnet-4-20250514",
+      max_tokens: 900,
+      messages: [{ role: "user", content }]
+    })
+  });
+
+  if (!res.ok) {
+    const err = await res.text();
+    throw new Error('API ' + res.status + ': ' + err.slice(0, 100));
+  }
+  const data = await res.json();
+  const raw = data.content.map(b => b.text || '').join('');
+  const clean = raw.replace(/```json|```/g, '').trim();
+  return JSON.parse(clean);
+}
+
+// ——— Main generate ———
+async function generar() {
+  if (!tImg) { setStatus('⚠ Primero subí una plantilla base.', 'err'); return; }
+
+  const nombre = document.getElementById('fn').value.trim();
+  const descuento = document.getElementById('fd').value.trim();
+  const precio = document.getElementById('fp').value.trim();
+  const desc = document.getElementById('fdc').value.trim();
+
+  document.getElementById('emp').style.display = 'none';
+  document.getElementById('cvw').style.display = 'block';
+  document.getElementById('stps').style.display = 'flex';
+  document.getElementById('bgn').disabled = true;
+  document.getElementById('bdl').style.display = 'none';
+  document.getElementById('sb').className = 'sbar';
+
+  try {
+    setStep(1); setLoading(true, 0);
+    setStatus('Enviando a Claude para analizar...');
+    await sleep(300);
+
+    setStep(2); setLoading(true, 1);
+    let inst;
+    try {
+      inst = await callClaude(nombre, descuento, precio, desc);
+      setStatus('✓ Claude analizó la plantilla', 'ok');
+    } catch(e) {
+      console.warn('API error, usando fallback:', e.message);
+      inst = {
+        product_position: { x_pct: 0.5, y_pct: 0.72, width_pct: 0.5 },
+        texts: [
+          { text: descuento, x_pct: 0.35, y_pct: 0.37, size_pct: 0.085, bold: true, color: '#FF8C00', shadow_blur: 16 },
+          { text: nombre, x_pct: 0.5, y_pct: 0.87, size_pct: 0.05, bold: true, color: '#ffffff', shadow_blur: 12 },
+          { text: precio, x_pct: 0.5, y_pct: 0.92, size_pct: 0.038, bold: false, color: '#FFD700', shadow_blur: 10 },
+          { text: desc, x_pct: 0.5, y_pct: 0.96, size_pct: 0.028, bold: false, color: '#cccccc', shadow_blur: 8 }
+        ]
+      };
+      setStatus('ℹ Modo automático (API no disponible en modo local)', '');
+    }
+
+    setStep(3); setLoading(true, 2);
+    await sleep(280);
+    drawFlyer(inst);
+
+    setStep(4); setLoading(true, 3);
+    await sleep(280);
+    setLoading(false);
+    setStatus('✅ Flyer generado y listo para descargar', 'ok');
+    document.getElementById('bdl').style.display = 'block';
+
+  } catch(err) {
+    setLoading(false);
+    setStatus('Error: ' + err.message, 'err');
+  } finally {
+    document.getElementById('bgn').disabled = false;
+  }
+}
+
+// ——— Download PDF ———
+function downloadPDF() {
+  if (!cv.width) return;
+  const { jsPDF } = window.jspdf;
+  const W = cv.width, H = cv.height;
+  const pdf = new jsPDF({
+    orientation: H > W ? 'portrait' : 'landscape',
+    unit: 'px',
+    format: [W, H]
+  });
+  pdf.addImage(cv.toDataURL('image/jpeg', 0.96), 'JPEG', 0, 0, W, H);
+  const n = document.getElementById('fn').value.trim() || 'flyer';
+  pdf.save(n.replace(/\s+/g, '_') + '.pdf');
+}
+</script>
+</body>
+</html>
