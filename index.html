@@ -3,137 +3,128 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flyer AI — Generador automático</title>
+<title>Flyer AI Pro</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --bg: #0a0a0a;
-  --surface: #111;
-  --surface2: #181818;
-  --border: rgba(255,255,255,0.07);
-  --bh: rgba(255,255,255,0.13);
-  --text: #f0f0f0;
-  --muted: #666;
-  --acc: #ff3c1e;
-  --acc2: #ff8c00;
-  --gold: #f5c518;
-  --green: #4caf7d;
-  --r: 12px;
-  --font: 'DM Sans', sans-serif;
-  --display: 'Bebas Neue', sans-serif;
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#080808;--surface:#111;--border:rgba(255,255,255,0.07);--bh:rgba(255,255,255,0.13);
+  --text:#f0f0f0;--muted:#555;--acc:#ff3c1e;--acc2:#ff8c00;--gold:#f5c518;--green:#4caf7d;
+  --r:12px;--font:'DM Sans',sans-serif;
 }
-html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--font); }
-body { display: flex; flex-direction: column; align-items: stretch; }
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font);}
+body{display:flex;flex-direction:column;}
 
 /* TOPBAR */
-.topbar {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 14px 28px; border-bottom: 1px solid var(--border);
-  background: var(--surface); position: sticky; top: 0; z-index: 100;
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 28px;border-bottom:1px solid var(--border);background:var(--surface);
+  position:sticky;top:0;z-index:100;
 }
-.brand { display: flex; align-items: center; gap: 12px; }
-.brand-dot { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, var(--acc), var(--acc2)); display: flex; align-items: center; justify-content: center; font-size: 16px; }
-.brand-name { font-family: var(--display); font-size: 26px; letter-spacing: 0.05em; }
-.brand-tag { font-size: 10px; font-weight: 700; background: rgba(255,60,30,0.12); color: var(--acc); border: 1px solid rgba(255,60,30,0.25); border-radius: 5px; padding: 3px 7px; letter-spacing: 0.08em; }
+.brand{display:flex;align-items:center;gap:11px;}
+.brand-dot{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:15px;}
+.brand-name{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:0.05em;}
+.brand-tag{font-size:9px;font-weight:700;background:rgba(255,60,30,0.12);color:var(--acc);border:1px solid rgba(255,60,30,0.25);border-radius:4px;padding:3px 7px;letter-spacing:0.08em;}
 
-/* MAIN LAYOUT */
-.main { display: grid; grid-template-columns: 400px 1fr; flex: 1; min-height: calc(100vh - 57px); }
+/* LAYOUT */
+.main{display:grid;grid-template-columns:380px 1fr;flex:1;min-height:calc(100vh - 54px);}
 
 /* SIDEBAR */
-.sidebar {
-  background: var(--surface); border-right: 1px solid var(--border);
-  padding: 28px 24px; display: flex; flex-direction: column; gap: 22px;
-  overflow-y: auto; height: calc(100vh - 57px); position: sticky; top: 57px;
+.sidebar{
+  background:var(--surface);border-right:1px solid var(--border);
+  padding:24px 20px;display:flex;flex-direction:column;gap:18px;
+  overflow-y:auto;height:calc(100vh - 54px);position:sticky;top:54px;
 }
-.slabel { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 9px; }
-.upzone {
-  border: 1px dashed var(--bh); border-radius: var(--r); padding: 18px;
-  text-align: center; cursor: pointer; transition: all 0.2s;
+.slabel{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--acc);color:#fff;font-size:9px;font-weight:700;margin-right:5px;flex-shrink:0;}
+
+.upzone{
+  border:1px dashed var(--bh);border-radius:var(--r);padding:16px;
+  text-align:center;cursor:pointer;transition:all 0.2s;
 }
-.upzone:hover { border-color: var(--acc); background: rgba(255,60,30,0.04); }
-.upzone.filled { border-style: solid; border-color: rgba(255,140,0,0.35); background: rgba(255,140,0,0.04); }
-.upzone input { display: none; }
-.upzone-ico { font-size: 24px; margin-bottom: 7px; }
-.upzone-lbl { font-size: 13px; font-weight: 600; }
-.upzone-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
-.upzone-prev { width: 100%; height: 100px; object-fit: cover; border-radius: 8px; margin-top: 10px; display: none; }
+.upzone:hover{border-color:var(--acc);background:rgba(255,60,30,0.04);}
+.upzone.filled{border-style:solid;border-color:rgba(255,140,0,0.4);background:rgba(255,140,0,0.04);}
+.upzone input{display:none;}
+.upzone-ico{font-size:22px;margin-bottom:6px;}
+.upzone-lbl{font-size:13px;font-weight:600;}
+.upzone-sub{font-size:11px;color:var(--muted);margin-top:3px;}
+.upzone-prev{width:100%;max-height:100px;object-fit:contain;border-radius:7px;margin-top:9px;display:none;background:rgba(255,255,255,0.03);padding:4px;}
 
-.fields { display: flex; flex-direction: column; gap: 12px; }
-.f { display: flex; flex-direction: column; gap: 6px; }
-.f label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-.f input, .f textarea, .f select {
-  background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 8px;
-  color: var(--text); font-size: 14px; padding: 10px 13px; outline: none; width: 100%;
-  transition: border-color 0.18s; font-family: var(--font);
+.fields{display:flex;flex-direction:column;gap:11px;}
+.f{display:flex;flex-direction:column;gap:5px;}
+.f label{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);}
+.f input,.f textarea,.f select{
+  background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:8px;
+  color:var(--text);font-size:13px;padding:9px 12px;outline:none;width:100%;
+  transition:border-color 0.18s;font-family:var(--font);
 }
-.f input:focus, .f textarea:focus, .f select:focus { border-color: rgba(255,140,0,0.45); }
-.f input::placeholder, .f textarea::placeholder { color: #2e2e2e; }
-.f select option { background: #1a1a1a; }
-.f textarea { resize: vertical; min-height: 65px; line-height: 1.55; }
-.r2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.f input:focus,.f textarea:focus,.f select:focus{border-color:rgba(255,140,0,0.45);}
+.f input::placeholder,.f textarea::placeholder{color:#2a2a2a;}
+.f select option{background:#1a1a1a;}
+.f textarea{resize:vertical;min-height:62px;line-height:1.55;}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 
-.actions { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
-.btn-gen {
-  background: linear-gradient(135deg, var(--acc), var(--acc2));
-  border: none; border-radius: var(--r); color: #fff; font-family: var(--display);
-  font-size: 22px; letter-spacing: 0.07em; padding: 16px; cursor: pointer; width: 100%;
-  transition: opacity 0.2s, transform 0.15s; position: relative; overflow: hidden;
+.actions{display:flex;flex-direction:column;gap:7px;padding-top:4px;}
+.btn-gen{
+  background:linear-gradient(135deg,var(--acc),var(--acc2));
+  border:none;border-radius:var(--r);color:#fff;
+  font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:0.07em;
+  padding:15px;cursor:pointer;width:100%;transition:opacity 0.2s,transform 0.15s;
 }
-.btn-gen::before { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,0); transition: background 0.2s; }
-.btn-gen:hover::before { background: rgba(255,255,255,0.07); }
-.btn-gen:disabled { opacity: 0.35; cursor: not-allowed; }
-.btn-dl {
-  background: transparent; border: 1px solid rgba(245,197,24,0.35); border-radius: var(--r);
-  color: var(--gold); font-size: 14px; font-weight: 600; padding: 13px; cursor: pointer;
-  width: 100%; transition: all 0.2s; display: none; font-family: var(--font);
+.btn-gen:hover{opacity:0.9;transform:translateY(-1px);}
+.btn-gen:active{transform:scale(0.98);}
+.btn-gen:disabled{opacity:0.3;cursor:not-allowed;transform:none;}
+.btn-dl{
+  background:transparent;border:1px solid rgba(245,197,24,0.35);border-radius:var(--r);
+  color:var(--gold);font-size:14px;font-weight:600;padding:12px;cursor:pointer;
+  width:100%;transition:all 0.2s;display:none;font-family:var(--font);
 }
-.btn-dl:hover { background: rgba(245,197,24,0.07); border-color: rgba(245,197,24,0.6); }
+.btn-dl:hover{background:rgba(245,197,24,0.07);border-color:rgba(245,197,24,0.6);}
 
-/* PREVIEW AREA */
-.preview-area {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 40px; gap: 20px; background: #060606;
-  min-height: calc(100vh - 57px);
+/* PREVIEW */
+.preview-area{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:36px;gap:18px;background:#060606;min-height:calc(100vh - 54px);
 }
-.cv-wrap { position: relative; width: 100%; max-width: 360px; }
-canvas { width: 100%; display: block; border-radius: 14px; border: 1px solid rgba(255,255,255,0.06); }
+.cv-wrap{position:relative;width:100%;max-width:340px;}
+canvas{width:100%;display:block;border-radius:13px;border:1px solid rgba(255,255,255,0.06);}
 
-/* LOADING OVERLAY */
-.lov {
-  position: absolute; inset: 0; background: rgba(4,4,4,0.94); border-radius: 14px;
-  display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; z-index: 10;
+/* LOADING */
+.lov{
+  position:absolute;inset:0;background:rgba(3,3,3,0.95);border-radius:13px;
+  display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:10;
 }
-.lov.on { display: flex; }
-.spin { width: 42px; height: 42px; border: 3px solid rgba(255,255,255,0.06); border-top-color: var(--acc); border-right-color: var(--acc2); border-radius: 50%; animation: sp 0.7s linear infinite; }
-@keyframes sp { to { transform: rotate(360deg); } }
-.l-title { font-family: var(--display); font-size: 20px; letter-spacing: 0.08em; text-align: center; }
-.l-dots::after { content: '.'; animation: dt 1.4s infinite; }
-@keyframes dt { 0%,25%{content:'.'} 50%{content:'..'} 75%,100%{content:'...'} }
-.l-sub { font-size: 12px; color: var(--muted); text-align: center; max-width: 200px; line-height: 1.6; }
+.lov.on{display:flex;}
+.spin{width:40px;height:40px;border:3px solid rgba(255,255,255,0.06);border-top-color:var(--acc);border-right-color:var(--acc2);border-radius:50%;animation:sp 0.7s linear infinite;}
+@keyframes sp{to{transform:rotate(360deg);}}
+.l-title{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:0.08em;text-align:center;}
+.l-dots::after{content:'.';animation:dt 1.4s infinite;}
+@keyframes dt{0%,25%{content:'.'}50%{content:'..'}75%,100%{content:'...'}}
+.l-sub{font-size:11px;color:var(--muted);text-align:center;max-width:200px;line-height:1.6;}
+.l-step{font-size:10px;color:rgba(255,140,0,0.7);font-weight:600;letter-spacing:0.08em;}
 
-/* EMPTY STATE */
-.empty { display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--muted); text-align: center; }
-.empty-ico { font-size: 52px; opacity: 0.18; }
-.empty-t { font-family: var(--display); font-size: 32px; letter-spacing: 0.05em; color: rgba(255,255,255,0.1); }
-.empty-s { font-size: 13px; line-height: 1.65; max-width: 240px; }
+.empty{display:flex;flex-direction:column;align-items:center;gap:11px;color:var(--muted);text-align:center;}
+.empty-ico{font-size:48px;opacity:0.15;}
+.empty-t{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:0.05em;color:rgba(255,255,255,0.08);}
+.empty-s{font-size:12px;line-height:1.65;max-width:230px;}
 
-/* STATUS BAR */
-.sbar { font-size: 12px; padding: 10px 14px; border-radius: 8px; max-width: 360px; width: 100%; display: none; line-height: 1.5; border: 1px solid var(--border); color: var(--muted); }
-.sbar.show { display: block; }
-.sbar.ok { border-color: rgba(76,175,125,0.25); color: var(--green); background: rgba(76,175,125,0.05); }
-.sbar.err { border-color: rgba(255,60,30,0.25); color: #ff8070; background: rgba(255,60,30,0.05); }
+.sbar{font-size:12px;padding:10px 14px;border-radius:8px;max-width:340px;width:100%;display:none;line-height:1.5;border:1px solid var(--border);color:var(--muted);}
+.sbar.show{display:block;}
+.sbar.ok{border-color:rgba(76,175,125,0.25);color:var(--green);background:rgba(76,175,125,0.04);}
+.sbar.err{border-color:rgba(255,60,30,0.25);color:#ff8070;background:rgba(255,60,30,0.04);}
+.sbar.info{border-color:rgba(255,140,0,0.2);color:var(--acc2);background:rgba(255,140,0,0.04);}
 
-/* STEPS */
-.steps { display: flex; gap: 6px; align-items: center; }
-.step { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.1); transition: background 0.3s; }
-.step.on { background: var(--acc); box-shadow: 0 0 6px var(--acc); }
-.step.done { background: var(--green); }
+.steps-row{display:flex;gap:5px;align-items:center;}
+.step{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.08);transition:background 0.3s;}
+.step.on{background:var(--acc);box-shadow:0 0 6px var(--acc);}
+.step.done{background:var(--green);}
 
-/* SCROLLBAR */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+/* HINT BOX */
+.hint{background:rgba(255,140,0,0.05);border:1px solid rgba(255,140,0,0.15);border-radius:9px;padding:11px 13px;font-size:11px;color:rgba(255,140,0,0.75);line-height:1.6;}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:2px;}
 </style>
 </head>
 <body>
@@ -144,37 +135,36 @@ canvas { width: 100%; display: block; border-radius: 14px; border: 1px solid rgb
     <span class="brand-name">FLYER AI</span>
     <span class="brand-tag">POWERED BY CLAUDE</span>
   </div>
-  <span style="font-size:12px;color:var(--muted);">Generá flyers profesionales en segundos</span>
+  <span style="font-size:12px;color:var(--muted);">Generá flyers profesionales con IA</span>
 </div>
 
 <div class="main">
-  <!-- SIDEBAR -->
   <div class="sidebar">
 
     <div>
-      <div class="slabel">1 · Plantilla de fondo</div>
+      <div class="slabel"><span class="step-num">1</span>Plantilla de fondo</div>
       <div class="upzone" id="tz" onclick="document.getElementById('ti').click()">
         <div class="upzone-ico">🖼️</div>
-        <div class="upzone-lbl">Subir plantilla base</div>
-        <div class="upzone-sub">PNG o JPG · el fondo del flyer</div>
+        <div class="upzone-lbl" id="tl">Subir plantilla base</div>
+        <div class="upzone-sub">PNG o JPG · el diseño de fondo</div>
         <img class="upzone-prev" id="tp" alt="">
         <input type="file" id="ti" accept="image/*" onchange="loadTmpl(this)">
       </div>
     </div>
 
     <div>
-      <div class="slabel">2 · Imagen del producto</div>
+      <div class="slabel"><span class="step-num">2</span>Imagen del producto</div>
       <div class="upzone" id="pz" onclick="document.getElementById('pi').click()">
         <div class="upzone-ico">📦</div>
-        <div class="upzone-lbl">Subir imagen del producto</div>
-        <div class="upzone-sub">PNG transparente recomendado</div>
+        <div class="upzone-lbl" id="pl">Subir imagen del producto</div>
+        <div class="upzone-sub">PNG con fondo transparente recomendado</div>
         <img class="upzone-prev" id="pp" alt="">
         <input type="file" id="pi" accept="image/*" onchange="loadProd(this)">
       </div>
     </div>
 
     <div class="fields">
-      <div class="slabel">3 · Información del flyer</div>
+      <div class="slabel"><span class="step-num">3</span>Datos del flyer</div>
 
       <div class="f">
         <label>Nombre del producto</label>
@@ -194,19 +184,12 @@ canvas { width: 100%; display: block; border-radius: 14px; border: 1px solid rgb
 
       <div class="f">
         <label>Descripción (opcional)</label>
-        <textarea id="fdc" placeholder="Ej: Envío gratis · Solo por 48hs · Stock limitado"></textarea>
+        <textarea id="fdc" placeholder="Ej: Envío gratis · Solo por 48hs"></textarea>
       </div>
+    </div>
 
-      <div class="f">
-        <label>Color del texto principal</label>
-        <select id="fc">
-          <option value="#ffffff">⬜ Blanco</option>
-          <option value="#FFD700">🟡 Dorado</option>
-          <option value="#FF8C00">🟠 Naranja</option>
-          <option value="#FF3C1E">🔴 Rojo fuego</option>
-          <option value="#000000">⬛ Negro</option>
-        </select>
-      </div>
+    <div class="hint">
+      💡 Claude analizará la plantilla y posicionará automáticamente el producto y los textos en los lugares correctos del diseño.
     </div>
 
     <div class="actions">
@@ -221,7 +204,7 @@ canvas { width: 100%; display: block; border-radius: 14px; border: 1px solid rgb
     <div class="empty" id="emp">
       <div class="empty-ico">🔥</div>
       <div class="empty-t">TU FLYER AQUÍ</div>
-      <div class="empty-s">Subí tu plantilla, completá los datos del producto y presioná Generar</div>
+      <div class="empty-s">Subí la plantilla, el producto y los datos. Claude se encarga del resto.</div>
     </div>
 
     <div class="cv-wrap" id="cvw" style="display:none">
@@ -229,13 +212,13 @@ canvas { width: 100%; display: block; border-radius: 14px; border: 1px solid rgb
       <div class="lov" id="lov">
         <div class="spin"></div>
         <div class="l-title">CARGANDO PROYECTO<span class="l-dots"></span></div>
-        <div class="l-sub" id="lmsg">Claude está procesando tu flyer</div>
+        <div class="l-sub" id="lmsg">Claude está analizando el diseño</div>
+        <div class="l-step" id="lstep">PASO 1 DE 4</div>
       </div>
     </div>
 
     <div class="sbar" id="sb"></div>
-
-    <div class="steps" id="stps" style="display:none">
+    <div class="steps-row" id="stps" style="display:none">
       <div class="step" id="s1"></div>
       <div class="step" id="s2"></div>
       <div class="step" id="s3"></div>
@@ -246,235 +229,342 @@ canvas { width: 100%; display: block; border-radius: 14px; border: 1px solid rgb
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-let tImg=null, pImg=null, tB64=null, pB64=null;
-const cv = document.getElementById('cv');
-const ctx = cv.getContext('2d');
+let tImg=null, pImg=null, tB64=null, pB64=null, tMime='image/jpeg', pMime='image/jpeg';
+const cv=document.getElementById('cv');
+const ctx=cv.getContext('2d');
 
-const MSGS = [
-  "Claude está analizando tu plantilla...",
-  "Identificando zonas de texto y producto...",
-  "Aplicando los datos del producto...",
-  "Generando el flyer final..."
+const MSGS=[
+  "Analizando la plantilla y su diseño...",
+  "Detectando zonas libres para el producto...",
+  "Calculando posición perfecta de textos...",
+  "Componiendo el flyer final..."
 ];
 
-// ——— UI helpers ———
-function setStatus(msg, type='') {
-  const b = document.getElementById('sb');
-  b.textContent = msg;
-  b.className = 'sbar show' + (type ? ' ' + type : '');
+function setStatus(msg,type=''){
+  const b=document.getElementById('sb');
+  b.textContent=msg;
+  b.className='sbar show'+(type?' '+type:'');
 }
-function setStep(n) {
-  for (let i = 1; i <= 4; i++) {
-    const e = document.getElementById('s'+i);
-    e.className = 'step' + (i < n ? ' done' : i === n ? ' on' : '');
+function setStep(n){
+  for(let i=1;i<=4;i++){
+    const e=document.getElementById('s'+i);
+    e.className='step'+(i<n?' done':i===n?' on':'');
   }
+  document.getElementById('lstep').textContent='PASO '+n+' DE 4';
 }
-function setLoading(on, mi=0) {
-  document.getElementById('lov').className = 'lov' + (on ? ' on' : '');
-  if (on) document.getElementById('lmsg').textContent = MSGS[mi] || MSGS[0];
+function setLoading(on,mi=0){
+  document.getElementById('lov').className='lov'+(on?' on':'');
+  if(on) document.getElementById('lmsg').textContent=MSGS[mi]||MSGS[0];
 }
-const sleep = ms => new Promise(r => setTimeout(r, ms));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
-// ——— File helpers ———
-async function toB64(file) {
-  return new Promise(r => {
-    const fr = new FileReader();
-    fr.onload = e => r(e.target.result.split(',')[1]);
+async function toB64(file){
+  return new Promise(r=>{
+    const fr=new FileReader();
+    fr.onload=e=>r(e.target.result.split(',')[1]);
     fr.readAsDataURL(file);
   });
 }
-async function toImg(file) {
-  return new Promise(r => {
-    const fr = new FileReader();
-    fr.onload = e => { const i = new Image(); i.onload = () => r(i); i.src = e.target.result; };
+async function toImg(file){
+  return new Promise(r=>{
+    const fr=new FileReader();
+    fr.onload=e=>{const i=new Image();i.onload=()=>r(i);i.src=e.target.result;};
     fr.readAsDataURL(file);
   });
 }
+function getMime(file){
+  if(file.type==='image/png') return 'image/png';
+  return 'image/jpeg';
+}
 
-// ——— Upload handlers ———
-async function loadTmpl(inp) {
-  const f = inp.files[0]; if (!f) return;
-  tImg = await toImg(f);
-  tB64 = await toB64(f);
-  const prev = document.getElementById('tp');
-  prev.src = URL.createObjectURL(f); prev.style.display = 'block';
+async function loadTmpl(inp){
+  const f=inp.files[0];if(!f)return;
+  tImg=await toImg(f);tB64=await toB64(f);tMime=getMime(f);
+  const p=document.getElementById('tp');
+  p.src=URL.createObjectURL(f);p.style.display='block';
   document.getElementById('tz').classList.add('filled');
-  document.querySelector('#tz .upzone-lbl').textContent = f.name;
+  document.getElementById('tl').textContent=f.name;
 }
-async function loadProd(inp) {
-  const f = inp.files[0]; if (!f) return;
-  pImg = await toImg(f);
-  pB64 = await toB64(f);
-  const prev = document.getElementById('pp');
-  prev.src = URL.createObjectURL(f); prev.style.display = 'block';
+async function loadProd(inp){
+  const f=inp.files[0];if(!f)return;
+  pImg=await toImg(f);pB64=await toB64(f);pMime=getMime(f);
+  const p=document.getElementById('pp');
+  p.src=URL.createObjectURL(f);p.style.display='block';
   document.getElementById('pz').classList.add('filled');
-  document.querySelector('#pz .upzone-lbl').textContent = f.name;
+  document.getElementById('pl').textContent=f.name;
 }
 
-// ——— Draw flyer ———
-function drawFlyer(inst) {
-  if (!tImg) return;
-  const W = tImg.width, H = tImg.height;
-  cv.width = W; cv.height = H;
-  ctx.clearRect(0, 0, W, H);
-  ctx.drawImage(tImg, 0, 0, W, H);
+// ——— Wrap text helper ———
+function wrapText(ctx, text, cx, cy, maxW, lineH, maxLines=3){
+  if(!text) return;
+  const words=text.split(' ');
+  const lines=[];
+  let line='';
+  for(const w of words){
+    const test=line+(line?' ':'')+w;
+    if(ctx.measureText(test).width>maxW && line){
+      lines.push(line);
+      line=w;
+      if(lines.length>=maxLines){lines[maxLines-1]+='...';break;}
+    } else { line=test; }
+  }
+  if(line && lines.length<maxLines) lines.push(line);
+  const totalH=lines.length*lineH;
+  const startY=cy-totalH/2+lineH/2;
+  lines.forEach((l,i)=>ctx.fillText(l, cx, startY+i*lineH));
+}
 
-  if (pImg && inst.product_position) {
-    const pp = inst.product_position;
-    const pw = W * (pp.width_pct || 0.52);
-    const ph = pImg.height * (pw / pImg.width);
-    const px = W * (pp.x_pct || 0.5) - pw / 2;
-    const py = H * (pp.y_pct || 0.72) - ph / 2;
+// ——— Draw everything on canvas ———
+function drawFlyer(inst){
+  if(!tImg)return;
+  const W=tImg.width, H=tImg.height;
+  cv.width=W; cv.height=H;
+  ctx.clearRect(0,0,W,H);
+
+  // 1. Plantilla de fondo
+  ctx.drawImage(tImg,0,0,W,H);
+
+  // 2. Producto — centrado en la zona indicada
+  if(pImg && inst.product){
+    const p=inst.product;
+    // Ancho deseado como % del canvas
+    const pw=Math.round(W*p.width_pct);
+    const ph=Math.round(pImg.height*(pw/pImg.width));
+    // Centro en x e y
+    const px=Math.round(W*p.cx_pct - pw/2);
+    const py=Math.round(H*p.cy_pct - ph/2);
     ctx.drawImage(pImg, px, py, pw, ph);
   }
 
-  const defColor = document.getElementById('fc').value;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
+  // 3. Textos — con sombra fuerte para legibilidad
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
 
-  if (inst.texts) {
-    for (const t of inst.texts) {
-      if (!t.text) continue;
-      const x = cv.width * t.x_pct;
-      const y = cv.height * t.y_pct;
-      const sz = Math.round(cv.width * (t.size_pct || 0.055));
-      ctx.font = (t.bold ? 'bold ' : '') + sz + 'px sans-serif';
-      ctx.fillStyle = t.color || defColor;
-      ctx.shadowColor = 'rgba(0,0,0,0.9)';
-      ctx.shadowBlur = t.shadow_blur || 12;
-      ctx.shadowOffsetX = 2; ctx.shadowOffsetY = 2;
-      ctx.fillText(t.text, x, y);
-      ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
+  const shadow=(blur,ox=2,oy=2)=>{
+    ctx.shadowColor='rgba(0,0,0,0.95)';
+    ctx.shadowBlur=blur;
+    ctx.shadowOffsetX=ox;
+    ctx.shadowOffsetY=oy;
+  };
+  const noShadow=()=>{ctx.shadowBlur=0;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;};
+
+  if(inst.texts){
+    for(const t of inst.texts){
+      if(!t.text || t.text.trim()==='') continue;
+      const x=Math.round(W*t.cx_pct);
+      const y=Math.round(H*t.cy_pct);
+      const sz=Math.round(W*t.size_pct);
+      const weight=t.bold?'bold ':'';
+      ctx.font=weight+sz+'px '+(t.font||'sans-serif');
+      ctx.fillStyle=t.color||'#ffffff';
+      shadow(t.shadow||14);
+      if(t.wrap){
+        wrapText(ctx,t.text,x,y,W*(t.max_width_pct||0.85),sz*1.35,t.max_lines||3);
+      } else {
+        ctx.fillText(t.text,x,y);
+      }
+      noShadow();
     }
   }
 }
 
-// ——— Claude API call ———
-async function callClaude(nombre, descuento, precio, desc) {
-  const content = [];
+// ——— Claude API ———
+async function callClaude(nombre,descuento,precio,desc){
+  const sysPrompt=`Sos un experto en diseño gráfico de flyers. Tu trabajo es analizar la imagen de la plantilla y determinar exactamente dónde posicionar el producto y los textos para que el flyer quede profesional y prolijo.
 
-  if (tB64) {
+REGLAS CRÍTICAS:
+1. Analizá la plantilla: identificá dónde está el podio/plataforma, el área principal de texto arriba, y las zonas libres.
+2. El producto debe quedar CENTRADO sobre el podio (generalmente en la mitad inferior de la imagen).
+3. Los textos deben ir en el área inferior libre, debajo del producto, NUNCA sobre el producto.
+4. Si hay texto ya integrado en la plantilla (como "HOT SALE", "60% OFF"), NO lo sobrepongas — poné los textos en las zonas libres.
+5. Asegurate de que los textos no se superpongan entre sí.
+6. Usá tamaños de fuente proporcionales al canvas (size_pct entre 0.025 y 0.08).
+7. Devolvé SOLO JSON válido, sin markdown, sin comentarios.`;
+
+  const content=[];
+
+  // Imagen de la plantilla
+  content.push({
+    type:"image",
+    source:{type:"base64",media_type:tMime,data:tB64}
+  });
+
+  // Si hay imagen de producto también la mandamos para contexto de proporción
+  if(pB64){
+    content.push({type:"text",text:"Esta es la plantilla base. A continuación te mando la imagen del producto:"});
     content.push({
-      type: "image",
-      source: { type: "base64", media_type: "image/jpeg", data: tB64 }
+      type:"image",
+      source:{type:"base64",media_type:pMime,data:pB64}
     });
   }
 
-  content.push({
-    type: "text",
-    text: `Sos un experto en diseño gráfico de flyers. Analizá la plantilla de imagen adjunta y devolvé ÚNICAMENTE un JSON válido, sin texto adicional, sin markdown, sin explicaciones.
+  const prompt=`Analizá ambas imágenes y devolvé el JSON de posicionamiento para este flyer.
 
-El JSON debe indicar coordenadas relativas (0 a 1) para posicionar los textos sobre el flyer de forma que se vean bien y no tapen los elementos existentes de la plantilla.
+Datos a mostrar:
+- Nombre del producto: "${nombre||''}"
+- Descuento: "${descuento||''}"
+- Precio: "${precio||''}"
+- Descripción: "${desc||''}"
 
-Datos a insertar:
-- Nombre: ${nombre || ''}
-- Descuento: ${descuento || ''}
-- Precio: ${precio || ''}
-- Descripción: ${desc || ''}
-
-Devolvé exactamente este formato:
+Devolvé EXACTAMENTE este JSON (sin nada más):
 {
-  "product_position": { "x_pct": 0.5, "y_pct": 0.72, "width_pct": 0.5 },
+  "product": {
+    "cx_pct": 0.5,
+    "cy_pct": 0.70,
+    "width_pct": 0.50
+  },
   "texts": [
-    { "text": "${descuento || ''}", "x_pct": 0.35, "y_pct": 0.37, "size_pct": 0.085, "bold": true, "color": "#FF8C00", "shadow_blur": 16 },
-    { "text": "${nombre || ''}", "x_pct": 0.5, "y_pct": 0.87, "size_pct": 0.05, "bold": true, "color": "#ffffff", "shadow_blur": 12 },
-    { "text": "${precio || ''}", "x_pct": 0.5, "y_pct": 0.92, "size_pct": 0.038, "bold": false, "color": "#FFD700", "shadow_blur": 10 },
-    { "text": "${desc || ''}", "x_pct": 0.5, "y_pct": 0.96, "size_pct": 0.028, "bold": false, "color": "#cccccc", "shadow_blur": 8 }
-  ]
-}`
-  });
+    {
+      "id": "nombre",
+      "text": "${nombre||''}",
+      "cx_pct": 0.50,
+      "cy_pct": 0.88,
+      "size_pct": 0.048,
+      "bold": true,
+      "color": "#ffffff",
+      "shadow": 16,
+      "wrap": false
+    },
+    {
+      "id": "descuento",
+      "text": "${descuento||''}",
+      "cx_pct": 0.50,
+      "cy_pct": 0.83,
+      "size_pct": 0.055,
+      "bold": true,
+      "color": "#FF8C00",
+      "shadow": 18,
+      "wrap": false
+    },
+    {
+      "id": "precio",
+      "text": "${precio||''}",
+      "cx_pct": 0.50,
+      "cy_pct": 0.93,
+      "size_pct": 0.040,
+      "bold": false,
+      "color": "#FFD700",
+      "shadow": 12,
+      "wrap": false
+    },
+    {
+      "id": "desc",
+      "text": "${desc||''}",
+      "cx_pct": 0.50,
+      "cy_pct": 0.97,
+      "size_pct": 0.026,
+      "bold": false,
+      "color": "#cccccc",
+      "shadow": 8,
+      "wrap": true,
+      "max_width_pct": 0.80,
+      "max_lines": 2
+    }
+  ],
+  "reasoning": "breve explicación de por qué elegiste esas posiciones"
+}
 
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: "claude-sonnet-4-20250514",
-      max_tokens: 900,
-      messages: [{ role: "user", content }]
+IMPORTANTE: ajustá los valores cy_pct y size_pct analizando visualmente la imagen para que todo quede perfecto. El producto en el podio, los textos en el espacio libre debajo.`;
+
+  content.push({type:"text",text:prompt});
+
+  const res=await fetch("https://api.anthropic.com/v1/messages",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      model:"claude-sonnet-4-20250514",
+      max_tokens:1200,
+      system:sysPrompt,
+      messages:[{role:"user",content}]
     })
   });
 
-  if (!res.ok) {
-    const err = await res.text();
-    throw new Error('API ' + res.status + ': ' + err.slice(0, 100));
+  if(!res.ok){
+    const err=await res.text();
+    throw new Error('API '+res.status+': '+err.slice(0,120));
   }
-  const data = await res.json();
-  const raw = data.content.map(b => b.text || '').join('');
-  const clean = raw.replace(/```json|```/g, '').trim();
-  return JSON.parse(clean);
+  const data=await res.json();
+  const raw=data.content.map(b=>b.text||'').join('');
+  // Extraer JSON aunque venga con markdown
+  const match=raw.match(/\{[\s\S]*\}/);
+  if(!match) throw new Error('Respuesta inválida de Claude');
+  return JSON.parse(match[0]);
 }
 
-// ——— Main generate ———
-async function generar() {
-  if (!tImg) { setStatus('⚠ Primero subí una plantilla base.', 'err'); return; }
+// ——— MAIN ———
+async function generar(){
+  if(!tImg){setStatus('⚠ Primero subí una plantilla base.','err');return;}
 
-  const nombre = document.getElementById('fn').value.trim();
-  const descuento = document.getElementById('fd').value.trim();
-  const precio = document.getElementById('fp').value.trim();
-  const desc = document.getElementById('fdc').value.trim();
+  const nombre=document.getElementById('fn').value.trim();
+  const descuento=document.getElementById('fd').value.trim();
+  const precio=document.getElementById('fp').value.trim();
+  const desc=document.getElementById('fdc').value.trim();
 
-  document.getElementById('emp').style.display = 'none';
-  document.getElementById('cvw').style.display = 'block';
-  document.getElementById('stps').style.display = 'flex';
-  document.getElementById('bgn').disabled = true;
-  document.getElementById('bdl').style.display = 'none';
-  document.getElementById('sb').className = 'sbar';
+  if(!nombre && !descuento && !precio){
+    setStatus('⚠ Completá al menos el nombre o el descuento.','err');
+    return;
+  }
 
-  try {
-    setStep(1); setLoading(true, 0);
-    setStatus('Enviando a Claude para analizar...');
-    await sleep(300);
+  document.getElementById('emp').style.display='none';
+  document.getElementById('cvw').style.display='block';
+  document.getElementById('stps').style.display='flex';
+  document.getElementById('bgn').disabled=true;
+  document.getElementById('bdl').style.display='none';
+  document.getElementById('sb').className='sbar';
 
-    setStep(2); setLoading(true, 1);
+  try{
+    setStep(1);setLoading(true,0);
+    setStatus('Enviando imágenes a Claude para análisis...','info');
+    await sleep(200);
+
+    setStep(2);setLoading(true,1);
     let inst;
-    try {
-      inst = await callClaude(nombre, descuento, precio, desc);
-      setStatus('✓ Claude analizó la plantilla', 'ok');
-    } catch(e) {
-      console.warn('API error, usando fallback:', e.message);
-      inst = {
-        product_position: { x_pct: 0.5, y_pct: 0.72, width_pct: 0.5 },
-        texts: [
-          { text: descuento, x_pct: 0.35, y_pct: 0.37, size_pct: 0.085, bold: true, color: '#FF8C00', shadow_blur: 16 },
-          { text: nombre, x_pct: 0.5, y_pct: 0.87, size_pct: 0.05, bold: true, color: '#ffffff', shadow_blur: 12 },
-          { text: precio, x_pct: 0.5, y_pct: 0.92, size_pct: 0.038, bold: false, color: '#FFD700', shadow_blur: 10 },
-          { text: desc, x_pct: 0.5, y_pct: 0.96, size_pct: 0.028, bold: false, color: '#cccccc', shadow_blur: 8 }
+    try{
+      inst=await callClaude(nombre,descuento,precio,desc);
+      if(inst.reasoning) console.log('Claude reasoning:',inst.reasoning);
+      setStatus('✓ Claude analizó el diseño correctamente','ok');
+    }catch(e){
+      console.warn('API error, usando fallback inteligente:',e.message);
+      // Fallback: posicionamiento por defecto centrado
+      inst={
+        product:{cx_pct:0.5,cy_pct:0.68,width_pct:0.48},
+        texts:[
+          {id:'descuento',text:descuento,cx_pct:0.5,cy_pct:0.83,size_pct:0.055,bold:true,color:'#FF8C00',shadow:18,wrap:false},
+          {id:'nombre',text:nombre,cx_pct:0.5,cy_pct:0.88,size_pct:0.048,bold:true,color:'#ffffff',shadow:16,wrap:false},
+          {id:'precio',text:precio,cx_pct:0.5,cy_pct:0.93,size_pct:0.040,bold:false,color:'#FFD700',shadow:12,wrap:false},
+          {id:'desc',text:desc,cx_pct:0.5,cy_pct:0.97,size_pct:0.026,bold:false,color:'#cccccc',shadow:8,wrap:true,max_width_pct:0.8,max_lines:2}
         ]
       };
-      setStatus('ℹ Modo automático (API no disponible en modo local)', '');
+      setStatus('ℹ Modo local — la API de Claude no respondió','info');
     }
 
-    setStep(3); setLoading(true, 2);
-    await sleep(280);
+    setStep(3);setLoading(true,2);
+    await sleep(200);
+
+    setStep(4);setLoading(true,3);
+    await sleep(150);
     drawFlyer(inst);
-
-    setStep(4); setLoading(true, 3);
-    await sleep(280);
     setLoading(false);
-    setStatus('✅ Flyer generado y listo para descargar', 'ok');
-    document.getElementById('bdl').style.display = 'block';
+    setStatus('✅ Flyer generado correctamente','ok');
+    document.getElementById('bdl').style.display='block';
 
-  } catch(err) {
+  }catch(err){
     setLoading(false);
-    setStatus('Error: ' + err.message, 'err');
-  } finally {
-    document.getElementById('bgn').disabled = false;
+    setStatus('Error: '+err.message,'err');
+    console.error(err);
+  }finally{
+    document.getElementById('bgn').disabled=false;
   }
 }
 
-// ——— Download PDF ———
-function downloadPDF() {
-  if (!cv.width) return;
-  const { jsPDF } = window.jspdf;
-  const W = cv.width, H = cv.height;
-  const pdf = new jsPDF({
-    orientation: H > W ? 'portrait' : 'landscape',
-    unit: 'px',
-    format: [W, H]
-  });
-  pdf.addImage(cv.toDataURL('image/jpeg', 0.96), 'JPEG', 0, 0, W, H);
-  const n = document.getElementById('fn').value.trim() || 'flyer';
-  pdf.save(n.replace(/\s+/g, '_') + '.pdf');
+function downloadPDF(){
+  if(!cv.width)return;
+  const{jsPDF}=window.jspdf;
+  const W=cv.width,H=cv.height;
+  const pdf=new jsPDF({orientation:H>W?'portrait':'landscape',unit:'px',format:[W,H]});
+  pdf.addImage(cv.toDataURL('image/jpeg',0.97),'JPEG',0,0,W,H);
+  const n=document.getElementById('fn').value.trim()||'flyer';
+  pdf.save(n.replace(/\s+/g,'_')+'.pdf');
 }
 </script>
 </body>
